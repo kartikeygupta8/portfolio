@@ -117,7 +117,7 @@ export function Navigation() {
             {({ toggle }) => (
               <button
                 onClick={toggle}
-                className="hidden-mobile"
+                className="resume-btn"
                 style={{
                   fontFamily: 'var(--font-mono), monospace',
                   fontSize: 11,
@@ -137,7 +137,7 @@ export function Navigation() {
                 onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.color = 'var(--t0)'; el.style.borderColor = 'var(--t2)' }}
                 onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.color = 'var(--t1)'; el.style.borderColor = 'var(--rule2)' }}
               >
-                Resume
+                <span className="resume-btn-label">Resume</span>
                 <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}>
                   <path d="M12 5v14M5 12l7 7 7-7"/>
                 </svg>
@@ -249,6 +249,8 @@ export function Navigation() {
         @media (max-width: 768px) {
           .hidden-mobile { display: none !important; }
           .show-mobile { display: flex !important; }
+          .resume-btn { padding: 8px 10px !important; }
+          .resume-btn-label { display: none; }
         }
         nav { padding: 0 48px; }
         @media (max-width: 768px) { nav { padding: 0 24px !important; } }
