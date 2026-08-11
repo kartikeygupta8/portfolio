@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartikey Gupta — Resume (Node.js + React + GenAI)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: A4;
+      margin: 0.28in 0.44in;
+    }
+
+    html { font-size: 10px; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      color: #111;
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @media screen {
+      body { background: #d1d5db; display: flex; justify-content: center; padding: 40px 16px; }
+      .page {
+        box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+        padding: 0.28in 0.44in;
+        width: 210mm;
+        min-height: 297mm;
+        background: #fff;
+      }
+    }
+
+    /* ── Header ── */
+    .name {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #000;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .subtitle {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 3px;
+    }
+    .contact-line {
+      font-size: 9px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .contact-line a { color: #555; text-decoration: none; }
+
+    /* ── Section ── */
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #000;
+      border-bottom: 1.5px solid #000;
+      padding-bottom: 2px;
+      margin-top: 7px;
+      margin-bottom: 3px;
+    }
+
+    /* ── Summary ── */
+    .summary {
+      font-size: 9.5px;
+      color: #111;
+      line-height: 1.52;
+    }
+
+    /* ── Skills ── */
+    .skills-table {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      row-gap: 2px;
+      column-gap: 10px;
+      font-size: 9.5px;
+    }
+    .skill-cat  { font-weight: 600; color: #000; }
+    .skill-vals { color: #222; }
+
+    /* ── Experience ── */
+    .exp-item { margin-bottom: 7px; }
+    .exp-item:last-child { margin-bottom: 0; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .exp-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #000;
+    }
+    .exp-company {
+      font-size: 10px;
+      font-weight: 600;
+      color: #333;
+    }
+    .exp-period {
+      font-size: 9px;
+      color: #666;
+      white-space: nowrap;
+    }
+    .exp-context {
+      font-size: 8.5px;
+      color: #777;
+      font-style: italic;
+      margin-top: 1px;
+    }
+    .exp-bullets {
+      list-style: none;
+      padding-left: 11px;
+      margin-top: 2px;
+    }
+    .exp-bullets li {
+      font-size: 9.5px;
+      color: #111;
+      line-height: 1.45;
+      position: relative;
+      margin-bottom: 1.5px;
+    }
+    .exp-bullets li:last-child { margin-bottom: 0; }
+    .exp-bullets li::before {
+      content: '◦';
+      position: absolute;
+      left: -10px;
+      color: #000;
+    }
+
+    /* ── Projects ── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 20px;
+    }
+    .proj-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: #000;
+    }
+    .proj-name a { color: #000; text-decoration: none; }
+    .proj-stack {
+      font-size: 8.5px;
+      color: #666;
+      font-weight: 500;
+    }
+    .proj-desc {
+      font-size: 9px;
+      color: #333;
+      line-height: 1.43;
+    }
+
+    /* ── Education + Certs ── */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .edu-main {
+      font-size: 10px;
+      font-weight: 700;
+      color: #000;
+    }
+    .edu-sub {
+      font-size: 9.5px;
+      color: #444;
+    }
+    .cert-inline {
+      font-size: 9.5px;
+      color: #333;
+      text-align: right;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 8px;
+      font-size: 7.5px;
+      color: #aaa;
+    }
+    .footer a { color: #aaa; text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="name">KARTIKEY GUPTA</div>
+  <div class="subtitle">Senior Full-Stack Developer &nbsp;&middot;&nbsp; Node.js + React &nbsp;&middot;&nbsp; GenAI/LLM Engineer</div>
+  <div class="contact-line">
+    +91-9695173723 &nbsp;&middot;&nbsp;
+    <a href="mailto:kartikeygupta8@gmail.com">kartikeygupta8@gmail.com</a> &nbsp;&middot;&nbsp;
+    <a href="https://github.com/kartikeygupta8">github.com/kartikeygupta8</a> &nbsp;&middot;&nbsp;
+    <a href="https://linkedin.com/in/kartikeyguptadev">linkedin.com/in/kartikeyguptadev</a> &nbsp;&middot;&nbsp;
+    <a href="https://www.kartikeygupta.co">kartikeygupta.co</a> &nbsp;&middot;&nbsp;
+    India (UTC+5:30) &middot; Open to remote roles
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section-title">Summary</div>
+  <p class="summary">
+    Senior Full-Stack Engineer with <strong>7 years</strong> shipping production <strong>Node.js + React</strong> systems, the last 3+ focused on GenAI features that run unattended in production. Built a Groq Llama 3.3 support chatbot auto-resolving <strong>72% of tier-1 tickets</strong> at 99.7% uptime, and a production <strong>MCP agent workflow engine</strong> — idempotency keys, dry-run simulation, full audit trails — running <strong>18+ months</strong> incident-free. Led a <strong>3-engineer team</strong> delivering a healthcare platform across React.js web, React Native mobile, and a custom smartwatch — <strong>+25% performance</strong>; rebuilt a customer-facing Admin Portal's React UI end-to-end — <strong>&minus;30% API latency</strong>, <strong>+40% adoption</strong>. Owns the full wire, from API and agent design through component architecture.
+  </p>
+
+  <!-- SKILLS -->
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-table">
+    <span class="skill-cat">AI &amp; GenAI</span>
+    <span class="skill-vals">MCP Protocol, Groq API, Llama 3.3, Claude API, Ollama, LangChain, RAG Pipelines, AI Agents, Agentic Workflows, Prompt Engineering, Function Calling</span>
+
+    <span class="skill-cat">Frontend</span>
+    <span class="skill-vals">React.js, Next.js, TypeScript, React Native, Redux, Context API, Tailwind CSS, Framer Motion</span>
+
+    <span class="skill-cat">Backend</span>
+    <span class="skill-vals">Node.js, Express.js, REST APIs, GraphQL, WebSockets, JWT Auth, BullMQ, Microservices, System Design, Python, FastAPI</span>
+
+    <span class="skill-cat">Data &amp; DevOps</span>
+    <span class="skill-vals">PostgreSQL, MySQL, MongoDB, Redis, AWS (EC2 · S3 · Lambda), Docker, CI/CD, Nginx, Git</span>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section-title">Work Experience</div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Senior Full-Stack Developer &nbsp;—&nbsp; <span class="exp-company">Evren</span></span>
+      <span class="exp-period">Jan 2023 – Present</span>
+    </div>
+    <div class="exp-context">Product company &middot; Based in California, USA</div>
+    <ul class="exp-bullets">
+      <li>Designed &amp; shipped a production <strong>MCP-based AI agent workflow engine</strong> (Groq Llama 3.3) — MCP server exposes internal read endpoints as typed tools; agentic layer drives appointment scheduling, support call booking, and guided multi-step operations, with idempotency keys (Redis), dry-run simulation, and a PostgreSQL audit trail — <strong>18+ months in production</strong>, zero duplicate-action incidents</li>
+      <li>Built an <strong>AI support chatbot</strong> on Groq Llama 3.3 (streaming) auto-resolving <strong>72% of tier-1 tickets</strong> at 99.7% uptime and <strong>1.2s median response time</strong>, reclaiming <strong>6h+/week</strong> of manual ops</li>
+      <li>Rebuilt the customer-facing <strong>Admin Portal</strong> (V2, new React UI from scratch) plus an internal Support Portal — <strong>Python &rarr; Node.js migration</strong>, 4-tier RBAC redesign, FastAPI CRUD layer — delivered <strong>&minus;30% API latency</strong>, <strong>+40% portal adoption</strong>, &minus;50% debug time, zero downtime</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Full-Stack Developer &amp; Team Lead &nbsp;—&nbsp; <span class="exp-company">Bestpeers Infosystem</span></span>
+      <span class="exp-period">Jul 2021 – Dec 2022</span>
+    </div>
+    <div class="exp-context">IT services company &middot; Clients across the US &amp; UK</div>
+    <ul class="exp-bullets">
+      <li>Led a <strong>3-engineer team</strong> shipping a healthcare monitoring platform across <strong>React.js web, React Native mobile</strong>, and a custom smartwatch (HR, SpO2, GPS) — shared Node.js + MySQL backend, single JWT auth contract; delivered <strong>+25% performance</strong> over the prior system</li>
+      <li>Applied <strong>Redux, Context API</strong>, and custom hooks for performant, scalable frontend architecture; resolved memory leaks, N+1 queries, and security vulnerabilities during development, not after ship</li>
+      <li>Established architecture standards and code-review gates driving <strong>35% fewer bug reports</strong>; mentored junior devs on system design, performance patterns, and scalable state management</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <span class="exp-role">Software Developer &nbsp;—&nbsp; <span class="exp-company">FIS Global (Worldpay)</span></span>
+      <span class="exp-period">Aug 2019 – Jun 2021</span>
+    </div>
+    <div class="exp-context">Product company (Worldpay) &middot; US market &middot; enterprise fintech software</div>
+    <ul class="exp-bullets">
+      <li>Built Selenium CRM regression framework achieving <strong>90%+ workflow coverage</strong>, eliminating <strong>80% of manual QA effort</strong> — full suite runs in &lt;8 min on every CI push</li>
+      <li>Engineered fault-tolerant ETL pipeline (MongoDB &harr; Salesforce via SSIS) — <strong>95% data accuracy</strong>, dead-letter queuing, immutable audit trail, replacing all manual weekly reconciliation</li>
+    </ul>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section-title">Projects</div>
+  <div class="proj-grid">
+    <div>
+      <div class="proj-name"><a href="https://lexandledger.in">Lex &amp; Ledger</a></div>
+      <div class="proj-stack">React · Node.js · MongoDB · Groq AI · JWT · AWS S3</div>
+      <div class="proj-desc">Legal &amp; financial marketplace connecting users with verified lawyers and CAs (User / Expert / Admin roles) — booking, WhatsApp notifications, AI document processing; client-to-expert matching under 2 min</div>
+    </div>
+    <div>
+      <div class="proj-name"><a href="https://livoh.in">Livoh.in</a></div>
+      <div class="proj-stack">React · TypeScript · Express · Prisma · PostgreSQL · AWS S3</div>
+      <div class="proj-desc">Full-stack home decor e-commerce — OTP auth, 50+ SKU catalog, cart &amp; checkout, shipping integration, automated GST invoice generation on every order</div>
+    </div>
+    <div>
+      <div class="proj-name">Sunpress Organic</div>
+      <div class="proj-stack">React · Node.js · PostgreSQL · PWA</div>
+      <div class="proj-desc">End-to-end ERP (offline-capable PWA) for an edible oil manufacturing unit — sourcing, production, orders, payments, employee &amp; salary management, and stock control in one app; also built &amp; maintain the company's public marketing site as a separate project</div>
+    </div>
+    <div>
+      <div class="proj-name">PlotSync</div>
+      <div class="proj-stack">React Native · Node.js · MongoDB</div>
+      <div class="proj-desc">Real estate plot management for tier-3 Indian cities — eliminates double-booking across 200+ plots, real-time availability visibility for developers and field sales teams</div>
+    </div>
+  </div>
+
+  <!-- APPROACH -->
+  <div class="section-title">Engineering Approach</div>
+  <div class="skills-table">
+    <span class="skill-cat">AI-Native</span>
+    <span class="skill-vals">The most durable AI integrations are invisible — woven into the workflow with fallbacks, auditing, and graceful degradation, not bolted on as a chatbot</span>
+
+    <span class="skill-cat">Ownership</span>
+    <span class="skill-vals">I don't hand off to "the frontend team" or wait on "the infra team" — end-to-end ownership means I debug across the entire system and ship without blockers</span>
+  </div>
+
+  <!-- EDUCATION + CERTIFICATIONS -->
+  <div class="section-title">Education &amp; Certifications</div>
+  <div class="edu-row">
+    <div>
+      <div class="edu-main">RGPV University, LNCT College &nbsp;|&nbsp; 2015–2019</div>
+      <div class="edu-sub">Bachelor of Engineering — Computer Science</div>
+    </div>
+    <div class="cert-inline">
+      MongoDB Developer Certification<br>
+      <span style="color:#888;font-size:9px;">MongoDB, Inc. &middot; 2021</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>LinkedIn recommendations from direct manager &amp; teammate at Evren — <a href="https://linkedin.com/in/kartikeyguptadev">linkedin.com/in/kartikeyguptadev</a></div>
+    <div>Updated August 2026</div>
+  </div>
+
+</div>
+</body>
+</html>

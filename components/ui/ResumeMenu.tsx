@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from 'react'
 const RESUME_OPTIONS = [
   { id: 'node',       label: 'Node.js',      sub: 'Backend / full-stack focus',   href: '/resume-node.pdf',       filename: 'Kartikey-Gupta-Resume-Node.pdf' },
   { id: 'node-react', label: 'Node + React', sub: 'Full-stack focus',             href: '/resume-node-react.pdf', filename: 'Kartikey-Gupta-Resume-Node-React.pdf' },
+  { id: 'node-react-ai', label: 'Node + React + AI', sub: 'GenAI / LLM focus',    href: '/resume-node-react-ai.pdf', filename: 'Kartikey-Gupta-Resume-Node-React-AI.pdf' },
   { id: 'python',     label: 'Python',       sub: 'Backend / AI-ML focus',        href: '/resume-python.pdf',     filename: 'Kartikey-Gupta-Resume-Python.pdf' },
+  { id: 'python-react', label: 'Python + React', sub: 'GenAI / LLM focus',        href: '/resume-python-react.pdf', filename: 'Kartikey-Gupta-Resume-Python-React.pdf' },
   { id: 'ai',         label: 'AI',           sub: 'GenAI / LLM systems focus',    href: '/resume-ai.pdf',         filename: 'Kartikey-Gupta-Resume-AI.pdf' },
 ] as const
 
