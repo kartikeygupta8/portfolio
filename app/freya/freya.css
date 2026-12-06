@@ -1,0 +1,57 @@
+/* Freya waitlist page: uses Freya's own warm palette (matches the LinkedIn carousel), scoped under .fw */
+.fw {
+  --fw-paper: #F5EFE3; --fw-card: #FFFCF6; --fw-ink: #1B1A17; --fw-muted: #6B655B; --fw-line: #E2D8C6;
+  --fw-marigold: #E0952A; --fw-marigold-soft: #F7E3C2; --fw-teal: #17605B; --fw-teal-soft: #D6E8E4; --fw-rust: #B9502E;
+  min-height: 100vh; background: var(--fw-paper); color: var(--fw-ink);
+  font-family: var(--font-sans), system-ui, sans-serif; padding: 0 16px 48px;
+}
+.fw * { box-sizing: border-box; }
+.fw-top { max-width: 880px; margin: 0 auto; padding: 20px 0; }
+.fw-home { color: var(--fw-muted); text-decoration: none; font-size: 14px; }
+.fw-home:hover { color: var(--fw-teal); }
+
+.fw-hero { max-width: 880px; margin: 0 auto; padding: 32px 0 56px; }
+.fw-logo { width: 84px; height: 84px; border-radius: 22px; }
+.fw-kicker { margin: 28px 0 0; font-weight: 700; font-size: 13px; letter-spacing: .08em; color: var(--fw-teal); }
+.fw h1, .fw h2 { font-family: var(--font-serif), Georgia, serif; font-weight: 400; letter-spacing: -0.02em; margin: 0; }
+.fw h1 { font-size: clamp(40px, 7vw, 68px); line-height: 1.04; margin-top: 12px; }
+.fw h1 em { font-style: italic; color: var(--fw-teal); }
+.fw-lead { font-size: 18px; line-height: 1.65; color: var(--fw-muted); max-width: 640px; margin: 20px 0 0; }
+.fw-btn, .fw-form button {
+  display: inline-block; margin-top: 28px; background: var(--fw-teal); color: #fff; border: 0; border-radius: 999px;
+  padding: 15px 28px; font: 600 16px var(--font-sans), system-ui, sans-serif; text-decoration: none; cursor: pointer;
+}
+.fw-btn:hover, .fw-form button:hover { background: #0F4A46; }
+.fw-btn:focus-visible, .fw-form button:focus-visible { outline: 3px solid var(--fw-marigold); outline-offset: 3px; }
+
+.fw-sec { max-width: 880px; margin: 0 auto; padding: 40px 0; border-top: 1px solid var(--fw-line); }
+.fw h2 { font-size: clamp(30px, 4.5vw, 40px); margin-bottom: 22px; }
+.fw-sub { color: var(--fw-muted); margin: -8px 0 20px; font-size: 16px; line-height: 1.6; }
+.fw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.fw-card { background: var(--fw-card); border: 1px solid var(--fw-line); border-radius: 18px; padding: 22px; }
+.fw-card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; }
+.fw-card p { margin: 0; color: var(--fw-muted); font-size: 15px; line-height: 1.55; }
+
+.fw-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 4px 36px; }
+.fw-feats li { padding: 14px 0 14px 30px; border-bottom: 1px solid var(--fw-line); position: relative; }
+.fw-feats li::before { content: ""; position: absolute; left: 0; top: 19px; width: 14px; height: 14px; border-radius: 50%; background: var(--fw-marigold); }
+.fw-feats b { display: block; font-size: 16px; font-weight: 600; }
+.fw-feats span { display: block; color: var(--fw-muted); font-size: 15px; line-height: 1.5; margin-top: 3px; }
+
+.fw-form { max-width: 520px; display: grid; gap: 16px; }
+.fw-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.fw-form label i { color: var(--fw-rust); font-style: normal; }
+.fw-form input, .fw-form select, .fw-form textarea {
+  width: 100%; font: 400 16px var(--font-sans), system-ui, sans-serif; color: var(--fw-ink); background: #fff;
+  border: 1px solid var(--fw-line); border-radius: 12px; padding: 12px 14px;
+}
+.fw-form input:focus, .fw-form select:focus, .fw-form textarea:focus { outline: 2px solid var(--fw-teal); border-color: transparent; }
+.fw-form button { margin-top: 4px; justify-self: start; }
+.fw-form button:disabled { opacity: .6; cursor: wait; }
+.fw-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.fw-err { margin: 0; color: var(--fw-rust); font-size: 14px; }
+.fw-note { margin: 0; color: var(--fw-muted); font-size: 13px; }
+.fw-done { max-width: 520px; background: var(--fw-teal-soft); border-color: transparent; }
+.fw-done h3 { font-size: 20px; color: var(--fw-teal); }
+
+.fw-foot { max-width: 880px; margin: 24px auto 0; color: var(--fw-muted); font-size: 13px; }
